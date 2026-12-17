@@ -1,20 +1,25 @@
 name: Bug Report / Installation Issue
-description: Report a problem installing or running Pinball Buddies Pincast TV.
+description: Report a problem installing or running Pinball Buddies PinCast TV Kiosk.
 title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: dropdown
     id: hardware
     attributes:
-      label: Fire TV Hardware
+      label: TV Hardware
       options:
-        - Amazon Fire TV Stick 4K Max
-        - Amazon Fire TV Stick 4K
-        - Amazon Fire TV Stick HD / Lite
-        - Amazon Fire TV Cube / Fire TV Edition Smart TV
-        - Other
+        - Walmart Onn Full HD / Onn 4K / Onn 4K Pro (Google TV)
+        - Google TV Streamer / Other Android TV
+        - Amazon Fire TV Stick 4K Max (2nd Gen, Fire OS 8)
+        - Amazon Fire TV Stick / Fire TV Cube (Fire OS 7/8)
+        - Other (Note: Amazon Vega OS Fire TV models are not supported)
     validations:
       required: true
+  - type: input
+    id: kiosk_version
+    attributes:
+      label: PinCast Kiosk Build Version (if installed)
+      description: Shown under Venue Controls -> Kiosk Power-On Auto-Boot (e.g., v1.2.4 (b9))
   - type: input
     id: host_os
     attributes:

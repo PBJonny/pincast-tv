@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Pinball Buddies Pincast TV — Automated Fire Stick Kiosk Installer
+# Pinball Buddies Pincast TV — Automated Arcade Kiosk Installer
 # ==============================================================================
-# Installs the commercial Pinball Buddies Pincast TV kiosk app (Flutter + Dart)
-# directly onto Amazon Fire TV Sticks via ADB.
+# Installs the native Pinball Buddies PinCast TV Kiosk app (Jetpack Compose)
+# directly onto Android TV / Google TV boxes (e.g. Onn HD/4K, Google TV Streamer)
+# and Fire OS 7/8 Fire TV Sticks (e.g. Fire TV Stick 4K Max 2nd Gen) via ADB.
+#
+# NOT compatible with Amazon Vega OS Fire TV devices (Fire TV Stick 4K Select,
+# Fire TV Stick HD, 3rd Gen 4K) — Vega OS does not support Android APKs, ADB,
+# power-on auto-launch, or 24/7 wake locks.
 #
 # Before installing, the script verifies:
 #   1. The APK SHA-256 matches the value published in manifest.json.
@@ -24,8 +29,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PACKAGE_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 APK_PATH="$PACKAGE_DIR/pinball-buddies-pincast-tv.apk"
 MANIFEST_PATH="$PACKAGE_DIR/manifest.json"
-PACKAGE_NAME="com.pinballbuddies.venuedisplay"
-ACTIVITY_NAME=".MainActivity"
+PACKAGE_NAME="com.pinballbuddies.app.tv.kiosk"
+ACTIVITY_NAME="com.pinballbuddies.app.tv.MainActivity"
 # SHA-256 of the official Pinball Buddies release signing certificate.
 EXPECTED_CERT_SHA256="d7da0d5619c8969bc7ae92e9044e3b8a045fde44ac93e47cc81ce06d7515d79f"
 AUTH_TIMEOUT_SECONDS=60
@@ -87,8 +92,9 @@ fi
 # 5. Determine Device IP
 DEVICE_IP="${1:-}"
 if [ -z "$DEVICE_IP" ]; then
-  echo "[?] Enter the Fire TV Stick IP address:"
-  echo "    (Find this on Fire TV: Settings -> My Fire TV -> About -> Network)"
+  echo "[?] Enter your Android TV / Google TV or Fire TV (Fire OS) IP address:"
+  echo "    - Google TV / Android TV: Settings -> Network & Internet -> Your Network"
+  echo "    - Fire TV (Fire OS 7/8):  Settings -> My Fire TV -> About -> Network"
   read -r -p "    Device IP: " DEVICE_IP
 fi
 
@@ -111,18 +117,38 @@ device_state() {
 
 echo ""
 echo "[*] Connecting to $DEVICE_TARGET..."
-adb connect "$DEVICE_TARGET" || true
+CONNECT_OUT="$(adb connect "$DEVICE_TARGET" 2>&1 || true)"
+[ -n "$CONNECT_OUT" ] && echo "    $CONNECT_OUT"
 
 STATE="$(device_state)"
 if [ -z "$STATE" ] || [ "$STATE" = "offline" ]; then
   echo "[*] Resetting local ADB server and retrying connection to $DEVICE_TARGET..."
   adb kill-server >/dev/null 2>&1 || true
   adb start-server >/dev/null 2>&1 || true
-  adb connect "$DEVICE_TARGET" || true
+  CONNECT_OUT="$(adb connect "$DEVICE_TARGET" 2>&1 || true)"
+  [ -n "$CONNECT_OUT" ] && echo "    $CONNECT_OUT"
   STATE="$(device_state)"
 fi
 
-[ -n "$STATE" ] || die "Failed to connect to $DEVICE_TARGET. Ensure ADB Debugging is ON (Settings -> My Fire TV -> Developer Options) and that this computer is on the same network."
+if [ -z "$STATE" ]; then
+  echo "[-] ERROR: Failed to connect to $DEVICE_TARGET." >&2
+  echo "    Checklist:" >&2
+  echo "      1. Ensure this computer and the TV device are on the same Wi-Fi/LAN." >&2
+  echo "      2. Enable ADB / USB Debugging on the TV:" >&2
+  echo "         - Google TV / Android TV: Settings -> System -> Developer options -> USB debugging" >&2
+  echo "         - Fire TV (Fire OS 7/8):  Settings -> My Fire TV -> Developer Options -> ADB Debugging" >&2
+  if echo "$CONNECT_OUT" | grep -qi "Connection refused"; then
+    echo "" >&2
+    echo "    [!] NOTE FOR NEWER AMAZON FIRE TV STICKS (VEGA OS):" >&2
+    echo "        If your Fire TV shows a 6-digit Developer Mode code instead of an" >&2
+    echo "        'ADB Debugging' toggle (e.g. Fire TV Stick 4K Select, HD, or 3rd Gen 4K)," >&2
+    echo "        it runs Amazon Vega OS, which does NOT support Android APKs, ADB," >&2
+    echo "        power-on auto-launch, or 24/7 wake locks." >&2
+    echo "        Use a Google TV / Android TV box (e.g. Onn 4K Google TV) or a Fire OS 7/8" >&2
+    echo "        device (e.g. Fire TV Stick 4K Max 2nd Gen, Fire TV Cube 3rd Gen) instead." >&2
+  fi
+  exit 1
+fi
 
 if [ "$STATE" = "unauthorized" ]; then
   echo "[!] ACTION REQUIRED ON TV:"
@@ -139,15 +165,23 @@ fi
 
 echo "[+] Connected to device successfully."
 
-# 6. Install / Update the Pincast TV Kiosk APK
-echo "[*] Installing Pinball Buddies Pincast TV (Flutter/Dart Kiosk)..."
-adb -s "$DEVICE_TARGET" uninstall com.pinballbuddies.app >/dev/null 2>&1 || true
-adb -s "$DEVICE_TARGET" uninstall com.pinballbuddies.app.tv >/dev/null 2>&1 || true
-adb -s "$DEVICE_TARGET" install -r -d -g "$APK_PATH"
+# 6. Install / Update the Native PinCast TV Kiosk APK
+# Using `-i $PACKAGE_NAME` registers the kiosk app as its own update owner on
+# Android 12-14 so verified Firestore OTA updates apply silently without prompts.
+# On a brand-new stick, Android ignores `-i $PACKAGE_NAME` until the package exists
+# in PackageManager, so we verify and run a quick 1-second ownership pass if needed.
+echo "[*] Installing Pinball Buddies PinCast TV Kiosk (Native Compose)..."
+adb -s "$DEVICE_TARGET" uninstall com.pinballbuddies.venuedisplay >/dev/null 2>&1 || true
+adb -s "$DEVICE_TARGET" uninstall com.pinballbuddies.display >/dev/null 2>&1 || true
+adb -s "$DEVICE_TARGET" install -r -d -g -i "$PACKAGE_NAME" "$APK_PATH"
+if ! adb -s "$DEVICE_TARGET" shell dumpsys package "$PACKAGE_NAME" 2>/dev/null | grep -q "installerPackageName=$PACKAGE_NAME"; then
+  echo "[*] Binding silent cloud update ownership ($PACKAGE_NAME)..."
+  adb -s "$DEVICE_TARGET" install -r -d -g -i "$PACKAGE_NAME" "$APK_PATH" >/dev/null
+fi
 echo "[+] Installation successful!"
 
 # 7. Configure 24/7 Arcade Kiosk Power, Overlay Auto-Boot & Sleep Prevention
-echo "[*] Applying 24/7 arcade kiosk power & Fire OS auto-boot settings..."
+echo "[*] Applying 24/7 arcade kiosk power & auto-boot settings..."
 "$SCRIPT_DIR/kiosk-power-settings.sh" "$DEVICE_TARGET" || echo "[!] Some power settings could not be applied (non-fatal)."
 
 # 8. Launch the Kiosk App
@@ -159,17 +193,20 @@ adb disconnect "$DEVICE_TARGET" >/dev/null 2>&1 || true
 
 echo ""
 echo "=========================================================="
-echo "  [✓] Pinball Buddies Pincast TV is now running!         "
+echo "  [✓] Pinball Buddies PinCast TV is now running!         "
 echo "=========================================================="
 echo "  1. Look at your TV: the Connect Display QR code and    "
-echo "     Display ID are shown on screen.                     "
+echo "     8-character Display Code are shown on screen.       "
 echo "  2. Scan the QR code with your phone camera (or open    "
 echo "     the Pinball Buddies app) and select your Venue.     "
-echo "  3. The display will immediately load your live arcade   "
+echo "  3. The display will immediately load your live arcade  "
 echo "     leaderboard carousel in 24/7 kiosk mode!            "
+echo "  4. Automatic remote cloud updates are now active —     "
+echo "     future releases install silently without ADB.       "
 echo "=========================================================="
 echo ""
-echo "  SECURITY: Turn ADB Debugging back OFF on the TV now:"
-echo "  Settings -> My Fire TV -> Developer Options -> ADB Debugging -> OFF"
-echo "  Leaving it on lets other devices on the venue network control the TV."
+echo "  SECURITY: Turn ADB / USB Debugging back OFF on the TV now:"
+echo "  - Google TV / Android TV: Settings -> System -> Developer options -> USB debugging -> OFF"
+echo "  - Fire TV (Fire OS 7/8):  Settings -> My Fire TV -> Developer Options -> ADB Debugging -> OFF"
+echo "  Remote cloud updates continue working automatically with ADB turned OFF."
 echo "=========================================================="

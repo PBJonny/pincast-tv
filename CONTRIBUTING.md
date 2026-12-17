@@ -1,6 +1,6 @@
 # Contributing to Pinball Buddies Pincast TV
 
-Thank you for helping improve **Pinball Buddies Pincast TV** (`com.pinballbuddies.venuedisplay`)! Whether you are an arcade venue operator setting up a display, a tournament director reporting a display quirk, or a developer improving our automated ADB setup scripts, your contributions are welcome.
+Thank you for helping improve **Pinball Buddies PinCast TV Kiosk** (`com.pinballbuddies.app.tv.kiosk`)! Whether you are an arcade venue operator setting up a display, a tournament director reporting a display quirk, or a developer improving our automated ADB setup scripts, your contributions are welcome.
 
 By participating in this project, you agree to abide by our [Code of Conduct](./CODE_OF_CONDUCT.md).
 
@@ -10,7 +10,7 @@ By participating in this project, you agree to abide by our [Code of Conduct](./
 
 ### 1. Reporting Bugs & Installation Issues
 If you encounter an issue installing or running `pinball-buddies-pincast-tv.apk`, please [open a Bug Report](https://github.com/PBJonny/pincast-tv/issues/new?template=bug_report.yml) and include:
-- **Fire TV Model**: (e.g., Amazon Fire TV Stick 4K Max, Fire TV Stick 4K, Fire TV Stick HD).
+- **TV Hardware & OS**: (e.g., Walmart Onn Full HD / Onn 4K Google TV on Android 14, Google TV Streamer, Fire TV Stick 4K Max 2nd Gen on Fire OS 8, or Fire TV Stick on Fire OS 7). Note that Amazon Vega OS Fire TV Sticks (4K Select, HD, 3rd Gen 4K) are not supported.
 - **Host Computer OS**: (e.g., macOS 15, Windows 11, Ubuntu 24.04) if using the 1-Click Wi-Fi installer.
 - **Terminal / ADB Output**: Any output from `./scripts/setup-firestick.sh` or `.\scripts\setup-firestick.bat`.
 

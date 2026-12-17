@@ -11,9 +11,9 @@
 
 ## Environment Tested On
 
-<!-- List any Fire TV devices or host OS environments you verified this change on. -->
+<!-- List any Android TV / Google TV / Fire TV devices or host OS environments you verified this change on. -->
 - **Host OS**: (e.g., macOS 15, Windows 11, Ubuntu 24.04, N/A for docs)
-- **Target Fire TV Device**: (e.g., Fire TV Stick 4K Max, Fire TV Stick 4K, N/A)
+- **Target TV Device**: (e.g., Walmart Onn Full HD / 4K Google TV, Fire TV Stick 4K Max 2nd Gen Fire OS 8, Fire TV Stick Fire OS 7, N/A)
 
 ## Verification Checklist
 
