@@ -19,7 +19,7 @@ body:
     id: kiosk_version
     attributes:
       label: PinCast Kiosk Build Version (if installed)
-      description: Shown under Venue Controls -> Kiosk Power-On Auto-Boot (e.g., v1.2.4 (b9))
+      description: Shown under Venue Controls -> Kiosk Power-On Auto-Boot (e.g., v1.2.5 (b10))
   - type: input
     id: host_os
     attributes:

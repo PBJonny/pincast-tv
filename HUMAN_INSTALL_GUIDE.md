@@ -61,11 +61,11 @@ This is the standard installation method for all venues and home arcades. Runnin
 
 ### Step 3: Download & Run the 1-Click Installer
 
-Open your terminal (or Command Prompt / PowerShell), download the latest release package (`v2.0.0`, shipping Native Kiosk `v1.2.4` Build `9`), and run the installer with your TV device's IP address:
+Open your terminal (or Command Prompt / PowerShell), download the latest release package (`v2.0.1`, shipping Native Kiosk `v1.2.5` Build `10`), and run the installer with your TV device's IP address:
 
 ```bash
 # On macOS or Linux:
-curl -L -o pincast.zip https://github.com/PBJonny/pincast-tv/releases/latest/download/pinball-buddies-pincast-v2.0.0.zip
+curl -L -o pincast.zip https://github.com/PBJonny/pincast-tv/releases/latest/download/pinball-buddies-pincast-v2.0.1.zip
 unzip pincast.zip
 cd pincast
 ./scripts/setup-firestick.sh 192.168.1.150
@@ -73,7 +73,7 @@ cd pincast
 
 ```powershell
 # On Windows (Command Prompt / PowerShell):
-curl.exe -L -o pincast.zip https://github.com/PBJonny/pincast-tv/releases/latest/download/pinball-buddies-pincast-v2.0.0.zip
+curl.exe -L -o pincast.zip https://github.com/PBJonny/pincast-tv/releases/latest/download/pinball-buddies-pincast-v2.0.1.zip
 tar -xf pincast.zip
 cd pincast
 .\scripts\setup-firestick.bat 192.168.1.150
@@ -132,7 +132,7 @@ Once installed via the 1-Click Installer, your TV stays up to date automatically
 2. Enter your **6-digit Venue PIN** (configured in Venue Connect).
 3. Scroll down to **KIOSK POWER-ON AUTO-BOOT** and confirm:
    - Green badge: **`BOOT PERMISSION READY`**
-   - Build line: **`Kiosk Build: v1.2.4 (b9) • Silent OTA Ready`**
+   - Build line: **`Kiosk Build: v1.2.5 (b10) • Silent OTA Ready`**
    - Both toggles ON: **`Auto-Launch on Boot: ON`** and **`Cloud Auto-Update: ON`**
 4. You can also select **`Check for Update`** anytime to trigger an immediate manual check.
 

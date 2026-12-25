@@ -48,17 +48,17 @@ Consumer TV web browsers and legacy WebView wrappers (like our retired `v1.0.0` 
 2. **Find your TV device's IP address:**
    - **Google TV / Android TV:** **Settings > Network & Internet > (Your Wi-Fi/Ethernet)**
    - **Fire TV (Fire OS 7/8):** **Settings > My Fire TV > About > Network** (e.g. `192.168.1.150`)
-3. **Download and unzip the latest release package (`v2.0.0` — ships Native Kiosk `v1.2.4` / Build `9`):**
+3. **Download and unzip the latest release package (`v2.0.1` — ships Native Kiosk `v1.2.5` / Build `10`):**
    ```bash
    # macOS / Linux
-   curl -L -o pincast.zip https://github.com/PBJonny/pincast-tv/releases/latest/download/pinball-buddies-pincast-v2.0.0.zip
+   curl -L -o pincast.zip https://github.com/PBJonny/pincast-tv/releases/latest/download/pinball-buddies-pincast-v2.0.1.zip
    unzip pincast.zip
    cd pincast
    ./scripts/setup-firestick.sh 192.168.1.150
    ```
    ```powershell
    # Windows (Command Prompt / PowerShell)
-   curl.exe -L -o pincast.zip https://github.com/PBJonny/pincast-tv/releases/latest/download/pinball-buddies-pincast-v2.0.0.zip
+   curl.exe -L -o pincast.zip https://github.com/PBJonny/pincast-tv/releases/latest/download/pinball-buddies-pincast-v2.0.1.zip
    tar -xf pincast.zip
    cd pincast
    .\scripts\setup-firestick.bat 192.168.1.150

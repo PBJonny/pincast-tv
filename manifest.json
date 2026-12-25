@@ -1,15 +1,15 @@
 {
   "name": "Pinball Buddies PinCast TV Kiosk",
   "applicationId": "com.pinballbuddies.app.tv.kiosk",
-  "versionName": "1.2.4",
-  "versionCode": 9,
+  "versionName": "1.2.5",
+  "versionCode": 10,
   "minSdk": 26,
   "targetSdk": 35,
   "runtime": "Native Jetpack Compose Android TV Kiosk + Room Offline Cache + Silent Firestore OTA",
   "apkFileName": "pinball-buddies-pincast-tv.apk",
   "apkSizeBytes": 5010193,
   "apkSizeMb": 4.78,
-  "apkSha256": "5af2aa9920932b0ea99a5933566f58946bd08b54c947d5a8f874c1a75e57c307",
+  "apkSha256": "18ba95479a87fd25b2ffa9a95bd4742b144ffa01e9b29d6f7c4fe30e63b389e7",
   "signingCertificateSha256": "d7da0d5619c8969bc7ae92e9044e3b8a045fde44ac93e47cc81ce06d7515d79f",
   "documentation": {
     "overview": "README.md",
@@ -25,6 +25,6 @@
     "firestickSetupWindows": "scripts/setup-firestick.bat",
     "kioskPowerTuner": "scripts/kiosk-power-settings.sh"
   },
-  "packagedAt": "2026-12-17T22:53:33.145Z",
-  "packageRelease": "v2.0.0"
+  "packagedAt": "2026-12-25T17:55:07.320Z",
+  "packageRelease": "v2.0.1"
 }
